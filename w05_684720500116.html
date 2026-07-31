@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฝึกหัดที่ 5</title>
+
+    <!-- CDN Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- CDN Icons (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #ffffff;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            overflow: visible;
+        }
+
+        .sidebar-title {
+            background-color: #5c6bc0;
+            color: #ffffff;
+            padding: 15px 10px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            white-space: nowrap;
+        }
+
+        .sidebar-icons {
+            background-color: #e0e7ff;
+            padding: 15px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            align-items: center;
+            justify-content: center;
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+            overflow: visible;
+        }
+
+        .sidebar-icons a {
+            text-decoration: none;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease-in-out;
+        }
+
+        
+        .sidebar-icons a:hover {
+            transform: translateX(30px);
+        }
+
+        .icon-meta { color: #0668e1; }
+        .icon-line { color: #00c300; }
+        .icon-instagram { color: #d62976; }
+        .icon-whatsapp { color: #25d366; }
+        .icon-x { color: #000000; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-title">
+            เทคโนโลยีคอมพิวเตอร์ มรม.
+        </div>
+        <div class="sidebar-icons">
+            <a href="#" class="icon-meta" title="Meta"><i class="fa-brands fa-meta"></i></a>
+            <a href="#" class="icon-line" title="LINE"><i class="fa-brands fa-line"></i></a>
+            <a href="#" class="icon-instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="icon-whatsapp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" class="icon-x" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+    </div>
+
+</body>
+</html>

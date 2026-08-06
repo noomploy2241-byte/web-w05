@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CT_684720500116</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/fastbootstrap@2.2.0/dist/css/fastbootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        .sidebar { width: 60px; background: #3e4d68; min-height: 100vh; }
+        .badge-num { top: -6px; right: -8px; font-size: 10px; }
+        .chat-card { border-radius: 8px; cursor: pointer; }
+        .chat-card:hover, .chat-card.active { background: #dcdcdc; }
+        .avatar { width: 46px; height: 46px; object-fit: cover; }
+    </style>
+
+</head>
+<body class="d-flex">
+    <aside class="sidebar d-flex flex-column justify-content-between align-items-center py-3">
+        <div class="d-flex flex-column gap-4 align-items-center">
+            <i class="fa-solid fa-user fs-5 text-white-50"></i>
+            <div class="position-relative text-white">
+                <i class="fa-solid fa-comment-dots fs-5"></i>
+                <span class="position-absolute badge rounded-pill bg-danger badge-num">5</span>
+            </div>
+            <i class="fa-solid fa-user-plus fs-5 text-white-50"></i>
+        </div>
+        <div class="d-flex flex-column gap-4 align-items-center">
+            <i class="fa-solid fa-bullhorn fs-5 text-white-50"></i>
+            <i class="fa-solid fa-ellipsis fs-5 text-white-50"></i>
+        </div>
+    </aside>
+
+
+
+    <main class="flex-grow-1">
+        <nav class="d-flex gap-4 px-4 py-2 border-bottom small">
+            <a href="#" class="text-primary fw-bold text-decoration-none">All</a>
+            <a href="#" class="text-secondary text-decoration-none">Friends</a>
+            <a href="#" class="text-secondary text-decoration-none">Groups</a>
+            <a href="#" class="text-secondary text-decoration-none">Official Accounts</a>
+        </nav>
+
+
+
+        <section class="p-4" style="max-width: 360px;">
+            <input type="search" class="form-control form-control-sm mb-3" placeholder="Search..." style="max-width: 240px;">
+
+            <div class="d-flex flex-column gap-1">
+                <div class="chat-card d-flex align-items-center gap-3 p-2">
+                    <img src="https://i.pravatar.cc/100?img=12" class="avatar rounded-circle">
+                    <span class="small fw-medium text-dark">John Doe</span>
+                </div>
+                <div class="chat-card d-flex align-items-center gap-3 p-2">
+                    <img src="https://i.pravatar.cc/100?img=33" class="avatar rounded-circle">
+                    <span class="small fw-medium text-dark">Jonny</span>
+                </div>
+                
+                <div class="chat-card active d-flex align-items-center gap-3 p-2">
+                    <img src="https://i.pravatar.cc/100?img=60" class="avatar rounded-circle">
+                    <span class="small fw-medium text-dark">Jack Dawson</span>
+                </div>
+                <div class="chat-card d-flex align-items-center gap-3 p-2">
+                    <img src="https://i.pravatar.cc/100?img=5" class="avatar rounded-circle">
+                    <span class="small fw-medium text-dark">Janet Jackson</span>
+                </div>
+                <div class="chat-card d-flex align-items-center gap-3 p-2">
+                    <img src="https://i.pravatar.cc/100?img=47" class="avatar rounded-circle">
+                    <span class="small fw-medium text-dark">Jane Johnson</span>
+                </div>
+                <div class="chat-card d-flex align-items-center gap-3 p-2">
+                    <img src="https://i.pravatar.cc/100?img=8" class="avatar rounded-circle">
+                    <span class="small fw-medium text-dark">Jone Junior</span>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

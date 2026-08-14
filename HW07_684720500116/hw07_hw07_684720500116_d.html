@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>Product Card</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-white">
+
+    <div class="container mx-auto p-30">
+
+        <div
+            class="mx-auto mt-2 w-[330px] overflow-hidden rounded-sm border-2 border-gray-300 bg-white shadow-md"
+        >
+
+            <div class="w-full h-[250px] shrink-0">
+                <img
+                    src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?auto=format&fit=crop&w=300&h=200"
+                    alt="Adidas Sneakers"
+                    class="w-full h-full object-cover"
+                />
+            </div>
+
+            <div class="p-2">
+
+                <h2 class="text-[16px] font-bold text-gray-800">
+                    Adidas Sneakers
+                </h2>
+
+                <p class="mt-1 text-[12px] text-gray-500">
+                    High Top (Majolica Blue/Blazing Orange/White)
+                </p>
+
+                <p class="mt-1 text-[16px] font-bold text-gray-800">
+                    $60
+                </p>
+
+                <!-- Colors -->
+                <div class="mt-1 flex gap-1">
+                    <div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+                    <div class="w-2 h-2 rounded-full bg-red-500"></div>
+                    <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                    <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                    <div class="w-2 h-2 rounded-full bg-white border border-gray-300"></div>
+                </div>
+
+            </div>
+
+            <div class="flex items-center justify-between border-t border-gray-200 px-2 py-2">
+
+                <button
+                    class="text-[12px] font-bold text-gray-800 hover:text-blue-600"
+                >
+                </button>
+
+                <button
+                    class="text-xl font-medium text-gray-800 hover:text-black"
+                >
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

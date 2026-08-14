@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title> โปรแกรมคํานวณงวดรถยนต์ </title>
+  </head>
+
+  <body class="bg-gray-100">
+    <div class="min-h-screen flex justify-center items-center p-4">
+      <div class="w-full max-w-md bg-white rounded-xl shadow-lg p-6">
+        <div class="text-center mb-6">
+          <div class="flex items-center justify-center gap-2">
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/3135/3135717.png"
+              alt="Car Loan"
+              class="w-10 h-10 object-contain"
+            />
+
+            <h1 class="text-2xl font-bold text-gray-800">
+              โปรแกรมคำนวณสินเชื่อรถยนต์
+            </h1>
+          </div>
+
+          <p class="text-sm text-blue-500 mt-2">คำนวณค่างวดรถต่อเดือน</p>
+        </div>
+        <div class="mb-4">
+          <label for="carPrice" class="block text-sm font-medium mb-2"
+            >ราคารถ (บาท)</label
+          >
+          <input
+            type="number"
+            id="carPrice"
+            placeholder="100000"
+            class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+        <div class="mb-4">
+          <label for="downPayment" class="block text-sm font-medium mb-2"
+            >เงินดาวน์ (บาท)</label
+          >
+          <input
+            type="number"
+            id="downPayment"
+            placeholder="10000"
+            class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="interest" class="block text-sm font-medium mb-2"
+            >ดอกเบี้ยต่อปี (%)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="interest"
+            placeholder="เช่น 7%"
+            class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="year" class="block text-sm font-medium mb-2"
+            >ระยะเวลาผ่อน ( ปี )</label
+          >
+          <input
+            type="number"
+            id="year"
+            placeholder="เช่น 5 ปี"
+            class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+        <div class="flex gap-2">
+          <button
+            id="calculateBtn"
+            class="flex-1 bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 cursor-pointer font-medium transition"
+          >
+            คำนวณ
+          </button>
+
+          <button
+            id="resetBtn"
+            class="flex-1 bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 cursor-pointer font-medium transition"
+          >
+            Reset
+          </button>
+        </div>
+
+        <div id="result" class="mt-6 border-t pt-4">
+          <p class="text-gray-700">จำนวนเงินกู้ (ยอดจัด): <span id="loanAmount" class="font-bold text-gray-900">-</span></p>
+
+          <p class="mt-2 text-gray-700">
+            ค่างวดต่อเดือน (รวม VAT 7%):
+            <span id="monthlyPayment" class="font-bold text-red-600 text-lg">-</span>
+          </p>
+
+          <hr class="my-3 border-gray-200" />
+
+          <p class="mt-2 font-medium text-xs text-blue-400">
+            สูตรการคำนวณสินเชื่อรถยนต์: <br />
+            <span class="ms-2">• ยอดจัด = ราคารถ - เงินดาวน์</span> <br />
+            <span class="ms-2">• ดอกเบี้ยรวม = ยอดจัด x (ดอกเบี้ย% ÷ 100) x จำนวนปี</span> <br />
+            <span class="ms-2">• ค่างวดสุทธิ = [(ยอดจัด + ดอกเบี้ยรวม) ÷ จำนวนเดือน] x 1.07</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const carPriceInput = document.getElementById("carPrice");
+      const downPaymentInput = document.getElementById("downPayment");
+      const interestInput = document.getElementById("interest");
+      const yearInput = document.getElementById("year");
+      const calculateBtn = document.getElementById("calculateBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const loanAmount = document.getElementById("loanAmount");
+      const monthlyPayment = document.getElementById("monthlyPayment");
+      const result = document.getElementById("result");
+
+      result.classList.add("hidden");
+
+      calculateBtn.addEventListener("click", function () {
+        const carPrice = parseFloat(carPriceInput.value);
+        const downPayment = parseFloat(downPaymentInput.value);
+        const interest = parseFloat(interestInput.value);
+        const year = parseFloat(yearInput.value);
+
+       if (
+          isNaN(carPrice) ||
+          isNaN(downPayment) ||
+          isNaN(interest) ||
+          isNaN(year)
+        ) {
+          alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+          return;
+        }
+
+        if (carPrice <= 0) {
+          alert("กรุณากรอกราคารถให้ถูกต้อง");
+          return;
+        }
+
+        if (downPayment < 0) {
+          alert("เงินดาวน์ต้องไม่ติดลบ");
+          return;
+        }
+
+        if (downPayment >= carPrice) {
+          alert("เงินดาวน์ต้องน้อยกว่าราคารถ");
+          return;
+        }
+
+        if (interest < 0) {
+          alert("กรุณากรอกดอกเบี้ยให้ถูกต้อง");
+          return;
+        }
+
+        if (year <= 0) {
+          alert("จำนวนปีต้องมากกว่า 0");
+          return;
+        }
+
+        
+        const loan = carPrice - downPayment;
+        const totalInterest = loan * (interest / 100) * year;
+        const months = year * 12;
+        const monthlyExclVat = (loan + totalInterest) / months;
+        const payment = monthlyExclVat * 1.07;
+        result.classList.remove("hidden");
+        loanAmount.textContent = loan.toLocaleString("th-TH") + " บาท";
+        monthlyPayment.textContent =
+          payment.toLocaleString("th-TH", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }) + " บาท";
+      });
+
+      // Function ในการ Reset Start
+      resetBtn.addEventListener("click", function () {
+        result.classList.add("hidden");
+        carPriceInput.value = "";
+        downPaymentInput.value = "";
+        interestInput.value = "";
+        yearInput.value = "";
+        loanAmount.textContent = "-";
+        monthlyPayment.textContent = "-";
+      });
+    </script>
+  </body>
+</html>
